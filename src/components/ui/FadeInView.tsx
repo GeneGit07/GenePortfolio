@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
-// Unificado para reúso en GalleryGrid (branding/social) y resto del sitio.
-// Uso: <FadeInView delay={Math.min(index*0.035, 0.35)}> via GalleryGrid.Item
+// Shared scroll reveal used across the site.
 interface FadeInViewProps {
   children: ReactNode;
   className?: string;
@@ -19,9 +18,8 @@ export default function FadeInView({
 }: FadeInViewProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
-  // El delay escalonado solo existe para el reveal de entrada: una vez
-  // completado se limpia para no retrasar futuras transiciones (p. ej. el
-  // fade de colores al cambiar de tema).
+  // The staggered delay is only for the entrance; clear it once done so it
+  // does not slow down later transitions.
   const [delayDone, setDelayDone] = useState(delay === 0);
 
   useEffect(() => {

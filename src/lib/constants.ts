@@ -1,11 +1,13 @@
 export const NAV_ITEMS = [
-  { id: "work", label: "Work" },
-  { id: "about", label: "About" },
+  { id: "work", label: "Case studies" },
+  { id: "gallery", label: "Categories" },
+  { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
-  { id: "services", label: "Services" },
-  { id: "email-design", label: "Email" },
+  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ] as const;
+
+export const RESUME_HREF = "/resume";
 
 export type NavItem = (typeof NAV_ITEMS)[number];
 

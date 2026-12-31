@@ -17,9 +17,9 @@ export const SOFTWARES = [
 
 export const CONTACT = {
   title: "Contact",
-  description: "Have a brand, campaign, or launch in mind? Tell me a little about it and let’s make something memorable.",
+  description: "Hiring for a role, or have a project in mind? Send me a few details and I’ll get back to you.",
   phone: "+639496208191",
-  phoneDisplay: "0949 620 8191",
+  phoneDisplay: "+63 949 620 8191",
   phoneHref: "tel:+639496208191",
   email: "genedalida07@gmail.com",
   emailHref: "https://mail.google.com/mail/?view=cm&fs=1&to=genedalida07%40gmail.com",
@@ -29,15 +29,10 @@ export const CONTACT = {
 export const HERO = {
   eyebrow: "Visual Designer & Content Creator",
   location: "Batangas, Philippines",
-  headline: ["Design with intention.", "Brands with character."] as const,
+  headline: ["I design and run", "social content for brands."] as const,
   description:
-    "I help brands show up with clarity — social campaigns, short-form video, and visual systems, made with a human-led, AI-assisted workflow.",
-  availability: "Available for new projects",
-  /**
-   * Set this to a PDF in /public (e.g. "/assets/home/cv-eugene-dalida.pdf")
-   * to show a "Download CV" button in the hero. Hidden while empty.
-   */
-  cvHref: "",
+    "I plan it, design it, edit it, and publish it: social campaigns, short-form video, menus, and email. I currently manage content for three brands in the Philippines.",
+  availability: "Open to full-time and freelance work",
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -95,47 +90,58 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// Services / capabilities
+// Résumé (/resume). Experience, skills, and tools are shared with the home page.
 // ---------------------------------------------------------------------------
 
-export const PROJECT_FEATURES = [
+export const RESUME_SUMMARY =
+  "Visual designer and content creator who runs social media end to end: content planning, campaign design, short-form video, and publishing. Currently managing content for a solar installer, a café, and a food brand.";
+
+export interface EducationEntry {
+  credential: string;
+  school: string;
+  period: string;
+}
+
+/** Add school or training here. The résumé section is hidden while empty. */
+export const EDUCATION: readonly EducationEntry[] = [];
+
+// ---------------------------------------------------------------------------
+// Skills. `category` links a card to its tab in "Work by category";
+// null links to the case studies instead.
+// ---------------------------------------------------------------------------
+
+export const SKILLS = [
   {
     title: "Social Media Management",
     description:
       "Content planning, publishing, and consistent brand communication across Facebook and Instagram.",
-    labels: ["Content planning", "Publishing", "Community"],
+    category: null,
   },
   {
-    title: "Content Creation",
+    title: "Campaign Design",
     description:
-      "Social posts, product campaigns, and promotional visuals designed to stop the scroll and communicate clearly.",
-    labels: ["Campaigns", "Advertising", "Storytelling"],
+      "Product, seasonal, and educational posts with a clear message and a consistent brand look.",
+    category: "social",
   },
   {
-    title: "Video & Motion",
+    title: "Video & Reels",
     description:
-      "Reels, menu films, customer testimonials, and cinematic edits made for vertical, sound-on platforms.",
-    labels: ["Reels", "Editing", "Motion"],
+      "Reels, menu films, customer testimonials, and cinematic edits, in vertical and landscape formats.",
+    category: "video",
   },
   {
-    title: "Visual Design",
-    description:
-      "Layout, typography, and composition that turn ideas into polished, brand-consistent visuals.",
-    labels: ["Graphic design", "Typography", "Systems"],
+    title: "Menu Design",
+    description: "Menu boards organised so customers can find items, add-ons, and prices quickly.",
+    category: "menu",
   },
   {
-    title: "UI/UX & Figma",
-    description:
-      "Mobile interfaces and user flows designed in Figma with attention to hierarchy and usability.",
-    labels: ["Figma", "Mobile", "Prototyping"],
+    title: "Email Design",
+    description: "Launch announcements, promotions, and welcome emails that match the brand.",
+    category: "email",
   },
   {
-    title: "AI-Assisted Creative",
-    description:
-      "AI to explore directions and speed up production — with strategy, taste, and final decisions kept human.",
-    labels: ["Exploration", "Production", "Workflow"],
+    title: "UI Design in Figma",
+    description: "Mobile screens and ordering flows with attention to hierarchy and usability.",
+    category: "app",
   },
 ] as const;
-
-export const PROJECT_FEATURES_INTRO =
-  "Six disciplines, one goal: help brands communicate clearly and grow. Open any service to see the work behind it.";

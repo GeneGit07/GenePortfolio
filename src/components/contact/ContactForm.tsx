@@ -17,7 +17,7 @@ export default function ContactForm() {
     if (!name.trim()) nextErrors.name = "Enter your name.";
     if (!email.trim()) nextErrors.email = "Enter your email address.";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) nextErrors.email = "Enter a valid email address.";
-    if (!message.trim()) nextErrors.message = "Add a short message about your project.";
+    if (!message.trim()) nextErrors.message = "Add a short message.";
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
       setIsOpeningDraft(false);
@@ -87,7 +87,7 @@ export default function ContactForm() {
           onChange={(e) => { setMessage(e.target.value); setErrors((current) => ({ ...current, message: undefined })); }}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "contact-message-error" : undefined}
-          placeholder="Tell me a little about your project…"
+          placeholder="Tell me about the role or project…"
           rows={5}
           className="form-control min-h-32 w-full resize-y"
         />
@@ -98,7 +98,7 @@ export default function ContactForm() {
         disabled={isOpeningDraft}
         className="btn btn-primary mt-2 w-full disabled:cursor-wait disabled:opacity-70"
       >
-        {isOpeningDraft ? "Opening Gmail…" : "Send message"} <span aria-hidden className="btn-arrow">→</span>
+        {isOpeningDraft ? "Opening Gmail…" : "Continue in Gmail"} <span aria-hidden className="btn-arrow">→</span>
       </button>
       <p className="min-h-5 text-sm text-muted" role="status" aria-live="polite">{status}</p>
     </form>

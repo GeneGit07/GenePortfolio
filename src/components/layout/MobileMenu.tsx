@@ -1,6 +1,7 @@
 "use client";
 
-import { NAV_ITEMS } from "@/lib/constants";
+import Link from "next/link";
+import { NAV_ITEMS, RESUME_HREF } from "@/lib/constants";
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
@@ -98,9 +99,9 @@ export default function MobileMenu({ open, activeSection, onToggle, onNavigate }
                 </div>
                 <nav aria-label="Mobile navigation links" className="flex flex-1 flex-col justify-center gap-2 py-8">
                 {NAV_ITEMS.map(({ id, label }, i) => (
-                  <a
+                  <Link
                     key={id}
-                    href={`#${id}`}
+                    href={`/#${id}`}
                     aria-current={activeSection === id ? "location" : undefined}
                     onClick={(e) => {
                       onNavigate(e, id);
@@ -113,8 +114,15 @@ export default function MobileMenu({ open, activeSection, onToggle, onNavigate }
                     <span
                       className={`absolute bottom-1 left-0 h-px w-full bg-accent ${activeSection === id ? "opacity-100" : "opacity-0"}`}
                     />
-                  </a>
+                  </Link>
                 ))}
+                  <Link
+                    href={RESUME_HREF}
+                    onClick={onToggle}
+                    className="mobile-menu-link flex min-h-14 items-center font-display text-4xl leading-[1.1] tracking-tight text-muted md:text-6xl"
+                  >
+                    Résumé
+                  </Link>
                 </nav>
               </div>
             </div>,

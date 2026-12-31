@@ -31,11 +31,11 @@ There is no automated test suite in this repo.
 - `src/data/` — source of truth for portfolio content. Content is usually edited here, not directly in JSX.
 - `src/lib/` — small helpers and constants such as `NAV_ITEMS`, `PAGE_PADDING_X`, and theme utilities.
 - `source-files/` — raw full-resolution exports (not served). Copy web-ready versions into `public/assets/`.
-- `public/assets/` — media assets. Keep filenames and folders aligned with the existing structure for home, branding, social, and features assets.
+- `public/assets/` — media assets. Keep filenames and folders aligned with the existing structure for home, social, email, and video-poster assets.
 
 ## Content conventions
 
-- Home content is composed in [src/app/page.tsx](src/app/page.tsx). The page sections are keyed by IDs, in order: `hero`, `work`, `about`, `experience`, `services`, `email-design`, and `contact`. The Experience timeline is data in `EXPERIENCE` in `src/data/site.ts`.
+- Home content is composed in [src/app/page.tsx](src/app/page.tsx). The page sections are keyed by IDs, in order: `hero`, `work` (case studies), `gallery` (work by category), `skills`, `experience`, `about`, and `contact`. The category gallery is derived from the case studies in `src/data/workLibrary.ts`. `/resume` is a printable résumé built from the same data in `src/data/site.ts`. The Experience timeline is data in `EXPERIENCE` in `src/data/site.ts`.
 - Site-wide text and marketing details live in [src/data/site.ts](src/data/site.ts). Change copy there before editing a section component.
 - Navigation labels and spacing constants live in [src/lib/constants.ts](src/lib/constants.ts). Keep these in sync with the page structure.
 - Theme variables and color tokens live in [src/app/globals.css](src/app/globals.css); avoid hard-coded theme colors in components when a CSS token already exists.

@@ -4,7 +4,8 @@ import { ReactNode, useEffect, useRef } from "react";
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
 
-const HEADER_OFFSET = -72;
+// The header is cleared by `scroll-margin-top` in globals.css, which Lenis respects.
+const HEADER_OFFSET = 0;
 
 export default function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -44,9 +45,11 @@ export default function SmoothScrollProvider({ children }: { children: ReactNode
     }
 
     if (target) {
-      const frame = requestAnimationFrame(() =>
-        lenis.scrollTo(target, { immediate: true, force: true, offset: HEADER_OFFSET }),
-      );
+      const frame = requestAnimationFrame(() => {
+        // Re-measure first: Lenis still holds the previous page’s height as its limit.
+        lenis.resize();
+        lenis.scrollTo(target, { immediate: true, force: true, offset: HEADER_OFFSET });
+      });
       return () => cancelAnimationFrame(frame);
     }
     lenis.scrollTo(0, { immediate: true, force: true });
