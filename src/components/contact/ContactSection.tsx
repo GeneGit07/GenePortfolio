@@ -1,5 +1,6 @@
 import FadeInView from "@/components/ui/FadeInView";
 import ContactForm from "./ContactForm";
+import CopyEmailButton from "./CopyEmailButton";
 import { CONTACT } from "@/data/site";
 
 export default function ContactSection() {
@@ -27,7 +28,10 @@ export default function ContactSection() {
               <span aria-hidden="true" className="btn-arrow shrink-0 text-accent">→</span>
             </a>
           </div>
-          <p className="section-label mt-8 text-muted">{CONTACT.location} · Working with clients worldwide</p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <CopyEmailButton />
+            <p className="text-sm text-muted">{CONTACT.location} (GMT+8)</p>
+          </div>
         </FadeInView>
 
         <FadeInView delay={0.05} className="lg:col-span-6 lg:pt-4">

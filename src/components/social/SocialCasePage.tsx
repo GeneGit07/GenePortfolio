@@ -6,13 +6,21 @@ import FadeInView from "@/components/ui/FadeInView";
 import CaseHero from "@/components/case/CaseHero";
 import SocialGalleryGrid from "./SocialGalleryGrid";
 import SocialSectionNav from "./SocialSectionNav";
+import { WORK_ANCHOR } from "@/lib/constants";
 
 export default function SocialCasePage({ project }: { project: SocialProject }) {
   const index = socialProjects.findIndex((item) => item.slug === project.slug);
   const next = socialProjects[(index + 1) % socialProjects.length];
 
+  const assets = project.sections.flatMap((section) => section.assets);
+  const videos = assets.filter((asset) => asset.kind === "video").length;
+  const results = project.results ?? [];
+
   return (
-    <main id="main-content" className="page-shell pb-24 pt-32 md:pb-32 md:pt-40">
+    <main id="main-content" className="page-shell pb-24 pt-28 md:pb-32 md:pt-32">
+      <Link href={WORK_ANCHOR} className="text-link mb-10 min-h-11 text-muted hover:text-text">
+        <span aria-hidden="true">←</span> All case studies
+      </Link>
       <CaseHero
         title={project.title}
         category={project.category}
@@ -26,6 +34,29 @@ export default function SocialCasePage({ project }: { project: SocialProject }) 
         thumbnailAlt={project.thumbnailAlt}
         thumbnailVideo={project.thumbnailVideo}
       />
+
+      <FadeInView className="mt-16 md:mt-20">
+        <dl className="case-brief">
+          <div>
+            <dt>Goal</dt>
+            <dd>{project.goal}</dd>
+          </div>
+          <div>
+            <dt>Approach</dt>
+            <dd>{project.approach}</dd>
+          </div>
+          <div>
+            <dt>Delivered</dt>
+            <dd>{assets.length - videos} designs and {videos} videos shown here</dd>
+          </div>
+          {results.length > 0 ? (
+            <div>
+              <dt>Results</dt>
+              {results.map((result) => <dd key={result}>{result}</dd>)}
+            </div>
+          ) : null}
+        </dl>
+      </FadeInView>
 
       {project.sections.length > 0 && (
         <>

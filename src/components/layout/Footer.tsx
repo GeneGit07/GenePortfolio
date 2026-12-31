@@ -12,6 +12,9 @@ export default function Footer() {
           <a href={CONTACT.emailHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-text">
             Email
           </a>
+          <Link href="/resume" className="inline-flex min-h-11 items-center hover:text-text">
+            Résumé
+          </Link>
           {SOCIAL_LINKS.map((link) => (
             <a key={link.name} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-text">
               {link.name}

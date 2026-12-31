@@ -2,36 +2,16 @@ import Link from "next/link";
 import FadeInView from "@/components/ui/FadeInView";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { EXPERIENCE } from "@/data/site";
-import { getWorkStats } from "@/data/social";
 
 export default function ExperienceSection() {
-  const stats = getWorkStats();
-  const statItems = [
-    { value: stats.brands, label: "Active brand partners" },
-    { value: stats.designs, label: "Campaign designs in portfolio" },
-    { value: stats.videos, label: "Videos & reels in portfolio" },
-  ];
-
   return (
     <div className="page-shell">
       <SectionHeading
-        index="03"
+        index="04"
         label="Experience"
         title={<>Where I’ve been<br /><span className="italic text-muted">doing the work.</span></>}
         intro="Hands-on roles where I own the content end to end — from planning and art direction to editing and publishing."
       />
-
-      <FadeInView>
-        <dl className="mb-16 grid grid-cols-3 gap-4 md:mb-20 md:gap-8">
-          {statItems.map((stat) => (
-            <div key={stat.label} className="border-t border-border-strong pt-5">
-              <dt className="sr-only">{stat.label}</dt>
-              <dd className="stat-value">{stat.value}</dd>
-              <dd className="mt-3 text-xs leading-snug text-muted md:text-sm">{stat.label}</dd>
-            </div>
-          ))}
-        </dl>
-      </FadeInView>
 
       <ol className="border-b border-border">
         {EXPERIENCE.map((entry, i) => (

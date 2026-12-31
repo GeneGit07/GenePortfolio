@@ -8,9 +8,9 @@ export default function SocialSection() {
     <div className="page-shell">
       <SectionHeading
         index="01"
-        label="Selected work"
+        label="Case studies"
         title={<>Brands I build<br /><span className="italic text-muted">content for.</span></>}
-        intro="Ongoing social, video, and campaign work for three brands — each with its own voice, and one consistent standard of craft."
+        intro="Ongoing work for three brands. Open one to see the goal, my role, and everything I made."
       />
 
       <div className="grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-2 md:gap-y-20">

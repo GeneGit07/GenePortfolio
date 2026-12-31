@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import MobileMenu from "./MobileMenu";
-import { NAV_ITEMS, WORK_ANCHOR } from "@/lib/constants";
+import { NAV_ITEMS, RESUME_HREF } from "@/lib/constants";
 
 export default function Header() {
   const pathname = usePathname();
@@ -56,41 +56,37 @@ export default function Header() {
           className="inline-flex min-h-11 items-center gap-3"
           aria-label="Eugene Dalida — back to home"
         >
-          <span className="font-display text-xl tracking-tight">Eugene Dalida</span>
-          <span aria-hidden="true" className="hidden h-4 w-px bg-border-strong sm:block" />
-          <span className="section-label hidden text-muted sm:block">Visual Designer</span>
+          <span className="whitespace-nowrap font-display text-xl tracking-tight">Eugene Dalida</span>
+          <span aria-hidden="true" className="hidden h-4 w-px bg-border-strong sm:block lg:hidden xl:block" />
+          <span className="section-label hidden whitespace-nowrap text-muted sm:block lg:hidden xl:block">Visual Designer</span>
         </Link>
 
-        {isHome ? (
-          <div className="hidden items-center gap-6 lg:flex">
-            {NAV_ITEMS.filter(({ id }) => id !== "contact").map(({ id, label }) => (
-              <a
-                key={id}
-                href={`#${id}`}
-                onClick={(event) => handleClick(event, id)}
-                aria-current={activeSection === id ? "location" : undefined}
-                className={`nav-link inline-flex min-h-11 items-center px-1 ${activeSection === id ? "is-active" : ""}`}
-              >
-                {label}
-              </a>
-            ))}
-            <a href="#contact" onClick={(event) => handleClick(event, "contact")} className="btn btn-ghost ml-2 min-h-10 px-5 py-2">
-              Let’s talk
-            </a>
-          </div>
-        ) : (
-          <Link href={WORK_ANCHOR} className="group text-link hidden min-h-11 lg:inline-flex">
-            <span aria-hidden="true">←</span> Back to work
+        <div className="hidden items-center gap-5 lg:flex xl:gap-6">
+          {NAV_ITEMS.filter(({ id }) => id !== "contact").map(({ id, label }) => (
+            <Link
+              key={id}
+              href={`/#${id}`}
+              onClick={(event) => handleClick(event, id)}
+              aria-current={isHome && activeSection === id ? "location" : undefined}
+              className={`nav-link inline-flex whitespace-nowrap min-h-11 items-center px-1 ${isHome && activeSection === id ? "is-active" : ""}`}
+            >
+              {label}
+            </Link>
+          ))}
+          <Link
+            href={RESUME_HREF}
+            aria-current={pathname === RESUME_HREF ? "page" : undefined}
+            className={`nav-link inline-flex whitespace-nowrap min-h-11 items-center px-1 ${pathname === RESUME_HREF ? "is-active" : ""}`}
+          >
+            Résumé
           </Link>
-        )}
+          <Link href="/#contact" onClick={(event) => handleClick(event, "contact")} className="btn btn-ghost ml-2 min-h-10 px-5 py-2">
+            Contact
+          </Link>
+        </div>
 
         <div className="flex items-center lg:hidden">
-          {!isHome && (
-            <Link href={WORK_ANCHOR} className="inline-flex min-h-11 items-center px-2 text-sm text-muted hover:text-text">
-              ← Work
-            </Link>
-          )}
-          {isHome && <MobileMenu open={menuOpen} activeSection={activeSection} onToggle={toggleMenu} onNavigate={handleClick} />}
+          <MobileMenu open={menuOpen} activeSection={isHome ? activeSection : ""} onToggle={toggleMenu} onNavigate={handleClick} />
         </div>
       </nav>
     </header>

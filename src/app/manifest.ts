@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Eugene Dalida — Portfolio",
     short_name: "Eugene Dalida",
-    description: "Portfolio of visual identity, art direction, and digital design.",
+    description: "Social campaigns, short-form video, and visual design for brands.",
     start_url: "/",
     display: "standalone",
     background_color: "#0A0A0B",

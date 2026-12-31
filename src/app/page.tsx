@@ -2,9 +2,9 @@ import HeroSection from "@/components/hero/HeroSection";
 import SocialSection from "@/components/social/SocialSection";
 import AboutSection from "@/components/about/AboutSection";
 import ExperienceSection from "@/components/experience/ExperienceSection";
-import ProjectFeaturesSection from "@/components/features/ProjectFeaturesSection";
+import WorkLibrarySection from "@/components/work/WorkLibrarySection";
+import SkillsSection from "@/components/work/SkillsSection";
 import TestimonialsSection from "@/components/features/TestimonialsSection";
-import EmailDesignSection from "@/components/features/EmailDesignSection";
 import ContactSection from "@/components/contact/ContactSection";
 import ScrollProgress from "@/components/layout/ScrollProgress";
 import BackToTopButton from "@/components/layout/BackToTopButton";
@@ -18,32 +18,32 @@ export default function HomePage() {
         <HeroSection />
       </section>
 
-      {/* 01 — Selected work */}
+      {/* 01 — Case studies */}
       <section id="work">
         <SocialSection />
       </section>
 
-      {/* 02 — About */}
-      <section id="about">
-        <AboutSection />
+      {/* 02 — Work by category */}
+      <section id="gallery">
+        <WorkLibrarySection />
       </section>
 
-      {/* 03 — Experience */}
+      {/* 03 — Skills */}
+      <section id="skills">
+        <SkillsSection />
+      </section>
+
+      {/* 04 — Experience */}
       <section id="experience">
         <ExperienceSection />
-      </section>
-
-      {/* 04 — Services */}
-      <section id="services">
-        <ProjectFeaturesSection />
       </section>
 
       {/* Renders only once approved testimonials are added. */}
       <TestimonialsSection />
 
-      {/* 05 — Email design */}
-      <section id="email-design">
-        <EmailDesignSection />
+      {/* 05 — About */}
+      <section id="about">
+        <AboutSection />
       </section>
 
       {/* 06 — Contact */}

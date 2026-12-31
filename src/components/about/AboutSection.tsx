@@ -1,7 +1,6 @@
 import Image from "next/image";
 import FadeInView from "@/components/ui/FadeInView";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { SOFTWARES } from "@/data/site";
 
 const PROCESS = [
   { title: "Understand", body: "Clarify the audience, the message, and the goal behind the work." },
@@ -13,9 +12,9 @@ export default function AboutSection() {
   return (
     <div className="page-shell">
       <SectionHeading
-        index="02"
+        index="05"
         label="About"
-        title={<>Designer by choice.<br /><span className="italic text-muted">AI-assisted by design.</span></>}
+        title={<>The person<br /><span className="italic text-muted">behind the work.</span></>}
       />
 
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
@@ -55,17 +54,6 @@ export default function AboutSection() {
             ))}
           </ol>
 
-          <div className="mt-14">
-            <p className="section-label text-muted">Toolkit</p>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {SOFTWARES.map((tool) => (
-                <li key={tool.label} className="toolkit-chip">
-                  <span aria-hidden="true" className="toolkit-monogram">{tool.abbr}</span>
-                  {tool.label}
-                </li>
-              ))}
-            </ul>
-          </div>
         </FadeInView>
       </div>
     </div>

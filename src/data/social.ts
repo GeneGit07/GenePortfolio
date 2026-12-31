@@ -19,6 +19,12 @@ export interface SocialProject {
   };
   description: string;
   role: string;
+  /** What the work needed to achieve. */
+  goal: string;
+  /** How the work set out to achieve it. */
+  approach: string;
+  /** Real, verified outcomes only (e.g. "Reach up 40% in 3 months"). Hidden while empty. */
+  results?: string[];
   services: string[];
   palette: string[];
   sections: SocialGallerySection[];
@@ -42,25 +48,25 @@ const solarSections: SocialGallerySection[] = [
       "Lead creatives pair a clear solar-energy message with a direct invitation to enquire, connecting brand communication to a practical next step.",
     assets: [
       {
-        src: `${SOLAR}/power-outage-campaign.png`,
+        src: `${SOLAR}/power-outage-campaign.webp`,
         alt: "SolarWorks campaign comparing a powered home with a blackout during a grid outage.",
         kind: "campaign",
         ratio: RATIO.story,
       },
       {
-        src: `${SOLAR}/bill-savings-campaign.png`,
+        src: `${SOLAR}/bill-savings-campaign.webp`,
         alt: "SolarWorks campaign comparing a customer's electricity bill before and after solar installation.",
         kind: "campaign",
         ratio: RATIO.story,
       },
       {
-        src: `${SOLAR}/free-daylight-energy.png`,
+        src: `${SOLAR}/free-daylight-energy.webp`,
         alt: "SolarWorks family campaign about generating clean energy from daylight.",
         kind: "campaign",
         ratio: RATIO.story,
       },
       {
-        src: `${SOLAR}/summer-bill-campaign.png`,
+        src: `${SOLAR}/summer-bill-campaign.webp`,
         alt: "SolarWorks summer campaign encouraging homeowners to check rising electricity bills.",
         kind: "campaign",
         ratio: RATIO.story,
@@ -106,19 +112,19 @@ const solarSections: SocialGallerySection[] = [
       "Warranty creative presents solar components and coverage in a clear, benefit-led social format.",
     assets: [
       {
-        src: `${SOLAR}/warranty-comparison.png`,
+        src: `${SOLAR}/warranty-comparison.webp`,
         alt: "SolarWorks comparison graphic showing panel, inverter, and battery warranty periods.",
         kind: "campaign",
         ratio: RATIO.story,
       },
       {
-        src: `${SOLAR}/panel-warranty.png`,
+        src: `${SOLAR}/panel-warranty.webp`,
         alt: "SolarWorks solar panel campaign highlighting a 20-year panel warranty.",
         kind: "campaign",
         ratio: RATIO.story,
       },
       {
-        src: `${SOLAR}/inverter-warranty.png`,
+        src: `${SOLAR}/inverter-warranty.webp`,
         alt: "SolarWorks inverter campaign explaining the 10-year inverter and 5-year battery warranties.",
         kind: "campaign",
         ratio: RATIO.story,
@@ -142,13 +148,13 @@ const solarSections: SocialGallerySection[] = [
         kind: "campaign",
       },
       {
-        src: `${SOLAR}/after-sales-service.png`,
+        src: `${SOLAR}/after-sales-service.webp`,
         alt: "SolarWorks technician speaking with homeowners about ongoing service and support.",
         kind: "campaign",
         ratio: RATIO.story,
       },
       {
-        src: `${SOLAR}/messenger-support.png`,
+        src: `${SOLAR}/messenger-support.webp`,
         alt: "SolarWorks Messenger campaign showing a customer asking about solar panels and warranties.",
         kind: "campaign",
         ratio: RATIO.story,
@@ -162,12 +168,12 @@ const solarSections: SocialGallerySection[] = [
       "Testimonials make the impact of lower electricity bills and dependable service tangible.",
     assets: [
       {
-        src: `${SOLAR}/mamaril-testimonial.png`,
+        src: `${SOLAR}/mamaril-testimonial.webp`,
         alt: "SolarWorks customer testimonial from Mr. and Mrs. Mamaril about savings and service.",
         kind: "campaign",
       },
       {
-        src: `${SOLAR}/ana-savings-testimonial.png`,
+        src: `${SOLAR}/ana-savings-testimonial.webp`,
         alt: "SolarWorks customer testimonial showing Ana's electricity bill before and after installation.",
         kind: "campaign",
         ratio: RATIO.story,
@@ -209,13 +215,13 @@ const fifthAveSections: SocialGallerySection[] = [
       "Two illustrated menu boards organize the hot dog range, add-ons, refreshers, and prices in a bold New York-inspired system.",
     assets: [
       {
-        src: `${FAD}/hotdog-menu.png`,
+        src: `${FAD}/hotdog-menu.webp`,
         alt: "Fifth Ave Dogs New York-style hot dog menu with six hot dogs, add-ons, and combo pricing.",
         kind: "campaign",
         caption: "Hot dogs & add-ons",
       },
       {
-        src: `${FAD}/refreshers-menu.png`,
+        src: `${FAD}/refreshers-menu.webp`,
         alt: "Fifth Ave Dogs refresher menu featuring iced tea, root beer, red iced tea, lemonade vodka, and snacks.",
         kind: "campaign",
         caption: "Drinks & snacks",
@@ -290,12 +296,12 @@ const rendezvousSections: SocialGallerySection[] = [
       "Signature drink campaigns pair vivid ingredient cues with a warm café atmosphere and a consistent visual identity.",
     assets: [
       {
-        src: `${RC}/lychee-refresh.png`,
+        src: `${RC}/lychee-refresh.webp`,
         alt: "Rendezvous Cafe Lychee Refresh campaign featuring a chilled lychee drink and fresh fruit.",
         kind: "campaign",
       },
       {
-        src: `${RC}/peach-perfect.png`,
+        src: `${RC}/peach-perfect.webp`,
         alt: "Rendezvous Cafe Peach Perfect campaign featuring an iced peach drink and fresh peaches.",
         kind: "campaign",
       },
@@ -417,31 +423,31 @@ const rendezvousSections: SocialGallerySection[] = [
       "A mobile ordering concept connects the café's product identity to a considered customer journey, from browsing the menu to order confirmation.",
     assets: [
       {
-        src: `${RC}/app-home.png`,
+        src: `${RC}/app-home.webp`,
         alt: "Rendezvous Cafe mobile app concept home screen featuring a signature drink and rewards card.",
         kind: "screen",
         concept: true,
       },
       {
-        src: `${RC}/app-menu.png`,
+        src: `${RC}/app-menu.webp`,
         alt: "Rendezvous Cafe mobile app concept menu screen showing signature drinks and ordering options.",
         kind: "screen",
         concept: true,
       },
       {
-        src: `${RC}/app-product-detail.png`,
+        src: `${RC}/app-product-detail.webp`,
         alt: "Rendezvous Cafe mobile app concept product detail screen for a customizable signature drink.",
         kind: "screen",
         concept: true,
       },
       {
-        src: `${RC}/app-cart.png`,
+        src: `${RC}/app-cart.webp`,
         alt: "Rendezvous Cafe mobile app concept cart screen with an order summary and pickup details.",
         kind: "screen",
         concept: true,
       },
       {
-        src: `${RC}/app-order-confirmation.png`,
+        src: `${RC}/app-order-confirmation.webp`,
         alt: "Rendezvous Cafe mobile app concept order confirmation screen for a café pickup order.",
         kind: "screen",
         concept: true,
@@ -473,6 +479,10 @@ export const socialProjects: SocialProject[] = [
       "Social media management and content creation for SolarWorks PH, focused on building a consistent brand presence through strategic campaigns, educational content, short-form video, and customer-focused communication.",
     role:
       "I manage social media content for SolarWorks PH, developing concepts, planning content, creating visual assets and reels, and shaping how the brand communicates with its audience.",
+    goal: "Build a consistent brand presence and give homeowners a clear reason to enquire about solar.",
+    approach:
+      "Turn rising electricity bills, warranties, and after-sales support into simple messages, told through campaigns, Tagalog reels, and customer testimonials.",
+    results: [],
     services: [
       "Social Media Management",
       "Content Strategy",
@@ -504,6 +514,10 @@ export const socialProjects: SocialProject[] = [
       "Social media content and product campaigns for Rendezvous Cafe, combining product-focused visuals, seasonal storytelling, video, and a premium café aesthetic held together by one consistent visual identity.",
     role:
       "I manage social media content for Rendezvous Cafe, creating product campaigns, seasonal promotions, reels, and branded content designed to build awareness and drive customers to the store.",
+    goal: "Build awareness of the café and its menu, and bring customers into the store.",
+    approach:
+      "Give product launches, seasonal offers, and menu films one consistent, premium visual identity that people recognise in the feed.",
+    results: [],
     services: [
       "Social Media Management",
       "Content Creation",
@@ -535,6 +549,10 @@ export const socialProjects: SocialProject[] = [
       "Social media content and promotional campaigns for Fifth Ave Dogs, combining food photography, visual storytelling, menu design, and a distinct New York-inspired brand personality.",
     role:
       "I manage and create social content for Fifth Ave Dogs, developing promotional concepts, product visuals, captions, and campaign assets designed to attract attention and encourage visits.",
+    goal: "Attract attention and encourage visits with a distinct New York-inspired personality.",
+    approach:
+      "Carry one bold look across menu boards, food reels, and a location video, so the range, the prices, and the store are easy to find.",
+    results: [],
     services: [
       "Social Media Management",
       "Content Creation",

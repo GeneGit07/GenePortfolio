@@ -6,16 +6,17 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { getSiteUrl } from "@/lib/siteUrl";
 
+
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   title: {
-    default: "Eugene Dalida",
+    default: "Eugene Dalida — Visual Designer & Content Creator",
     template: "%s | Eugene Dalida",
   },
   description:
     "Eugene Dalida is a visual designer and content creator in Batangas, Philippines, creating social campaigns, short-form video, and visual systems for brands.",
-  keywords: ["visual design", "brand identity", "social media", "content creation", "UI/UX", "Philippines"],
+  keywords: ["visual design", "social media management", "video editing", "content creation", "UI/UX", "Philippines"],
   authors: [{ name: "Eugene Dalida" }],
   creator: "Eugene Dalida",
   metadataBase: new URL(siteUrl),

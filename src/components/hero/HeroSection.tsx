@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { HERO } from "@/data/site";
-import { socialProjects } from "@/data/social";
+import { getWorkStats, socialProjects } from "@/data/social";
 import { activateExclusiveVideo } from "@/lib/videoPlayback";
+import { RESUME_HREF } from "@/lib/constants";
 
 // Hero spotlight: the newest long-form piece. Distinct from the first Work card
 // (SolarWorks) so the page never shows the same video twice above the fold.
@@ -14,45 +15,42 @@ const FEATURED_VIDEO = {
   label: "All-Day Favorites menu film",
 };
 
+const stats = getWorkStats();
+const SNAPSHOT = [
+  { value: String(stats.brands), label: "Brands I manage content for" },
+  { value: String(stats.designs), label: "Designs in the case studies" },
+  { value: String(stats.videos), label: "Videos and reels" },
+  { value: "GMT+8", label: HERO.location },
+];
+
 export default function HeroSection() {
   return (
     <div className="page-shell">
-      <div className="hero-enter flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
-        <p className="eyebrow">
-          <span className="hidden text-text sm:inline">Eugene Dalida</span>
-          <span aria-hidden="true" className="eyebrow-rule hidden sm:inline-block" />
-          {HERO.eyebrow}
-        </p>
-        <p className="eyebrow">
-          <span aria-hidden="true" className="availability-dot" />
-          {HERO.availability} · {HERO.location}
-        </p>
-      </div>
-
-      <h1 className="display-1 hero-enter hero-enter-1 mt-10 max-w-[14ch] md:mt-14">
-        {HERO.headline[0]}{" "}
-        <span className="italic text-muted">{HERO.headline[1]}</span>
-      </h1>
-
-      <div className="mt-14 grid gap-10 md:mt-20 lg:grid-cols-12 lg:gap-12">
-        <div className="hero-enter hero-enter-2 flex flex-col justify-between gap-10 lg:col-span-4">
-          <p className="lead">{HERO.description}</p>
-          <div className="flex flex-wrap gap-3">
+      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="lg:col-span-6">
+          <p className="hero-enter eyebrow">
+            <span aria-hidden="true" className="availability-dot" />
+            {HERO.availability}
+          </p>
+          <h1 className="display-hero hero-enter hero-enter-1 mt-6">
+            {HERO.headline[0]}{" "}
+            <span className="italic text-muted">{HERO.headline[1]}</span>
+          </h1>
+          <p className="lead hero-enter hero-enter-2 mt-6">
+            I’m <strong className="font-medium text-text">Eugene Dalida</strong>, a visual designer and content creator. {HERO.description}
+          </p>
+          <div className="hero-enter hero-enter-2 mt-8 flex flex-wrap gap-3">
             <a href="#work" onClick={(event) => event.preventDefault()} className="btn btn-primary">
-              View work <span aria-hidden="true" className="btn-arrow">→</span>
+              View case studies <span aria-hidden="true" className="btn-arrow">→</span>
             </a>
+            <Link href={RESUME_HREF} className="btn btn-ghost">Résumé</Link>
             <a href="#contact" onClick={(event) => event.preventDefault()} className="btn btn-ghost">
-              Get in touch
+              Contact
             </a>
-            {HERO.cvHref ? (
-              <a href={HERO.cvHref} className="btn btn-ghost" download>
-                Download CV <span aria-hidden="true">↓</span>
-              </a>
-            ) : null}
           </div>
         </div>
 
-        <figure className="hero-enter hero-enter-3 lg:col-span-8">
+        <figure className="hero-enter hero-enter-3 lg:col-span-6">
           <div className="media-frame aspect-video">
             <video
               src={FEATURED_VIDEO.src}
@@ -65,16 +63,23 @@ export default function HeroSection() {
               className="absolute inset-0 block h-full w-full object-cover"
             />
           </div>
-          <figcaption className="mt-4 flex flex-wrap items-baseline justify-between gap-3">
-            <span className="section-label text-muted">
-              Featured · {featured.title} · {FEATURED_VIDEO.label}
-            </span>
+          <figcaption className="mt-4 flex flex-wrap items-baseline justify-between gap-3 text-sm text-muted">
+            {featured.title}, {FEATURED_VIDEO.label}
             <Link href={`/projects/${featured.slug}`} className="group text-link">
               View case study <span aria-hidden="true" className="btn-arrow">→</span>
             </Link>
           </figcaption>
         </figure>
       </div>
+
+      <dl className="hero-enter hero-enter-3 mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-border pt-8 md:mt-16 md:grid-cols-4">
+        {SNAPSHOT.map((item) => (
+          <div key={item.label} className="flex flex-col-reverse justify-end gap-2">
+            <dt className="text-sm leading-snug text-muted">{item.label}</dt>
+            <dd className="stat-value">{item.value}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }
